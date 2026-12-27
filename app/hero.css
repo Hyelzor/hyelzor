@@ -1,0 +1,523 @@
+/* The helmet's center sits at 43% of the square frame. Size the three
+   planes independently so the visor stays centered as the aspect changes. */
+.hero {
+  isolation: isolate;
+  position: relative;
+  min-height: max(670px, 100svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--night);
+}
+.backdrop,
+.scene,
+.grain,
+.backdrop::before,
+.backdrop::after,
+.aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.backdrop {
+  overflow: hidden;
+  z-index: -2;
+}
+.skyline {
+  object-position: 49% 50%;
+  filter: saturate(1.46) contrast(1.15) brightness(0.79) hue-rotate(-7deg);
+}
+.backdrop::before {
+  content: '';
+  z-index: 1;
+  background: linear-gradient(109deg, #00183bd9, #0f0c6538 34%, #68006818 66%, #16014b69 83%, #09022a);
+  mix-blend-mode: color;
+}
+.backdrop::after {
+  content: '';
+  background:
+    linear-gradient(
+      180deg,
+      #020310ea,
+      #05042566 16%,
+      #09072c0d 35%,
+      #06032230 62%,
+      #04051b93 85%,
+      #03030aeb
+    ),
+    radial-gradient(ellipse at 51% 46%, transparent 15%, #05012419 48%, #01011391 87%, #00000cbd 100%),
+    linear-gradient(110deg, #03052470, #0e0a4d38 45%, #08155610);
+}
+@supports (animation-timeline: scroll()) {
+  .skyline {
+    animation: drift linear both;
+    animation-timeline: scroll();
+    animation-range: 0 110svh;
+  }
+  @keyframes drift {
+    to {
+      transform: translateY(11%);
+    }
+  }
+}
+.scene {
+  --size: min(70vw, max(685px, 103svh));
+  z-index: -1;
+  isolation: isolate;
+}
+.aura {
+  background:
+    radial-gradient(ellipse 26% 49% at 45% 50%, #b705f091, transparent 78%),
+    radial-gradient(ellipse 25% 55% at 60% 49%, #0057ffad, transparent 80%);
+  mix-blend-mode: screen;
+}
+.insignia {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(95vw, 221svh);
+  height: min(24vw, 39svh);
+}
+.insignia h1 {
+  margin: 0;
+  height: 100%;
+}
+.wordmark {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(-2px 0 12px #26ccff36) drop-shadow(4px 0 18px #fb32ff2b);
+  animation: lock-on 0.75s 0.27s var(--ease) both;
+}
+@keyframes lock-on {
+  from {
+    opacity: 0.18;
+    transform: scale(1.09, 0.98);
+    clip-path: inset(43% 0 44%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-10% -10%);
+  }
+}
+.glitch-band {
+  animation: tear 9s 3s steps(1) infinite;
+}
+@keyframes tear {
+  0%,
+  4.4%,
+  100% {
+    transform: none;
+  }
+  1%,
+  3.5% {
+    transform: translateX(-24px);
+  }
+  2.3% {
+    transform: translateX(34px);
+  }
+}
+.level {
+  position: absolute;
+  display: inline-flex;
+  gap: 0.32em;
+  align-items: center;
+  font-family: var(--display), sans-serif;
+  font-weight: 400;
+  font-size: clamp(18px, 2.05vw, 37px);
+  line-height: 1.08;
+  letter-spacing: 0.13em;
+  text-shadow:
+    0 0 16px #7357ff,
+    0 2px 6px #070719;
+  white-space: nowrap;
+}
+.level-right {
+  top: -3%;
+  right: 6.2%;
+}
+.level-right i {
+  width: 1em;
+  height: 0.48em;
+  background: repeating-linear-gradient(115deg, var(--pink) 0 0.11em, transparent 0.11em 0.21em);
+  transform: skewX(-10deg);
+}
+.level-left {
+  left: 5%;
+  bottom: -2%;
+}
+.level-left svg {
+  color: #2ef7ff;
+  width: 1em;
+  height: 1em;
+  filter: drop-shadow(0 0 6px #00e5ff77);
+}
+.pilot {
+  width: var(--size);
+  aspect-ratio: 1;
+  position: absolute;
+  top: max(4%, calc(var(--nav-height) - 4%));
+  left: calc(50% + var(--size) * 0.065);
+  transform: translateX(-50%);
+  mask-image: linear-gradient(black 87%, transparent);
+  filter: contrast(1.065) brightness(1.17) saturate(1.6) drop-shadow(0 0 13px #891fff95);
+}
+.pilot :is(img, video) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.pilot video:not([data-playing]),
+.pilot video[data-playing] + img {
+  opacity: 0;
+}
+.grain {
+  background:
+    linear-gradient(180deg, transparent 68%, #03031e2b 81%, #03030aa3 100%),
+    repeating-linear-gradient(0deg, #0000130e 0 1px, transparent 1px 4px);
+}
+
+/* HUD event strip */
+.briefings {
+  width: min(calc(100% - 2 * var(--gutter)), 2150px);
+  margin: 0 auto clamp(30px, 4.9svh, 78px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.69fr);
+  align-items: stretch;
+  gap: clamp(12px, 1.2vw, 28px);
+}
+.glass {
+  --chamfer: 20px;
+  --path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
+  position: relative;
+  display: flex;
+  padding: 1px;
+  text-align: left;
+  clip-path: var(--path);
+  background: linear-gradient(113deg, #62aaf6c9, #777bf982 36%, #9586ff99 70%, #c098ff9c);
+  transition:
+    transform 0.35s var(--ease),
+    filter 0.3s;
+  backdrop-filter: blur(14px);
+}
+.glass:nth-child(2) {
+  --path: polygon(var(--chamfer) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer));
+}
+.glass:nth-child(3) {
+  --path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    0 100%
+  );
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42px;
+  height: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px #23e1ffff;
+  opacity: 0.84;
+  transition: width 0.35s var(--ease);
+}
+.glass:nth-child(2)::after {
+  background: #8d75ff;
+  box-shadow: 0 0 10px #8d75ff;
+}
+.glass:nth-child(3)::after {
+  background: #e44aff;
+  box-shadow: 0 0 10px var(--pink);
+}
+.panel-face {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 1.25vw, 27px) clamp(18px, 1.5vw, 36px);
+  background: linear-gradient(115deg, #04071ce6, #04031edb 53%, #0d052bd1);
+  clip-path: var(--path);
+}
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2em;
+  margin-bottom: 0.38em;
+  font:
+    800 clamp(15px, 1.35vw, 26px)/1.25 var(--display),
+    sans-serif;
+  letter-spacing: 0.003em;
+  text-transform: uppercase;
+}
+.panel-title svg {
+  width: 0.94em;
+  height: 0.94em;
+  stroke-width: 1.8;
+  color: #a99bdf;
+  transition:
+    color 0.25s,
+    transform 0.25s;
+}
+.panel-copy {
+  font-size: clamp(14px, 1.036vw, 19px);
+  font-weight: 470;
+  line-height: 1.32;
+  color: #eff0ff;
+}
+.glass:focus-visible {
+  background: white;
+  outline: none;
+}
+.glass:is(a, button):is(:hover, :focus-visible) {
+  transform: translateY(-5px);
+  filter: brightness(1.24);
+}
+.glass:is(a, button):is(:hover, :focus-visible)::after {
+  width: 75%;
+}
+.glass:is(a, button):is(:hover, :focus-visible) svg {
+  color: var(--cyan);
+  transform: translate(2px, -2px);
+}
+.hazard {
+  --path: polygon(0 0, 100% 0, 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+}
+.hazard::after {
+  left: auto;
+  right: 0;
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink);
+}
+.hazard .panel-face {
+  justify-content: center;
+  gap: clamp(13px, 1vw, 21px);
+  padding-inline: 11%;
+}
+.danger {
+  position: relative;
+  padding: 0.28em 0;
+  text-align: center;
+  text-indent: 0.34em;
+  font: 710 clamp(15px, 1.35vw, 30px)/1.13 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+}
+.danger::before,
+.danger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  inset-block: 0;
+  width: 0.48em;
+  border: 0.13em solid white;
+  border-right: none;
+}
+.danger::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.hazard i {
+  background: repeating-linear-gradient(-48deg, #fff 0 0.67em, transparent 0.69em 1.28em);
+  height: clamp(30px, 2.52vw, 53px);
+  font-size: clamp(14px, 1.18vw, 23px);
+}
+
+@media (min-aspect-ratio: 19/10) and (min-width: 1101px) {
+  .hero {
+    min-height: max(100svh, 44vw);
+  }
+  .scene {
+    --size: max(106svh, 47vw);
+  }
+  .insignia {
+    height: 18.3vw;
+    width: 94vw;
+  }
+  .level-right {
+    top: -6%;
+  }
+}
+@media (max-width: 1160px) {
+  .briefings {
+    width: 93%;
+    gap: 11px;
+  }
+  .panel-face {
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 15px;
+  }
+  .panel-copy {
+    font-size: 13.5px;
+  }
+  .danger {
+    font-size: 13px;
+  }
+}
+@media (max-aspect-ratio: 13/10), (max-width: 960px) {
+  .hero {
+    min-height: 100svh;
+    justify-content: flex-start;
+  }
+  .backdrop {
+    height: 100%;
+    max-height: calc(94vw + 300px);
+    mask-image: linear-gradient(black 69%, transparent);
+  }
+  .scene {
+    position: relative;
+    flex: 1 0 auto;
+    --size: min(88vw, 92svh);
+    height: min(82vw, 82svh);
+    min-height: 480px;
+  }
+  .pilot {
+    top: max(34px, calc(50% - var(--size) * 0.39));
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+  .insignia {
+    top: 53%;
+    width: 97%;
+    height: 29vw;
+    max-height: 35svh;
+  }
+  .level {
+    font-size: 2.3vw;
+  }
+  .level-right {
+    top: -4%;
+    right: 4%;
+  }
+  .level-left {
+    bottom: -5%;
+    left: 4%;
+  }
+  .grain {
+    bottom: -28%;
+  }
+  .briefings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: calc(100% - var(--gutter) * 2);
+  }
+  .glass {
+    min-height: 131px;
+  }
+  .panel-face {
+    padding: 18px 21px;
+  }
+  .panel-title {
+    font-size: 17px;
+  }
+  .panel-copy {
+    font-size: 14px;
+  }
+  .hazard .panel-face {
+    padding-inline: 20%;
+  }
+  .danger {
+    font-size: 19px;
+  }
+}
+@media (max-width: 640px) {
+  .scene {
+    --size: min(94vw, 550px);
+    flex: none;
+    height: clamp(376px, 112vw, 640px);
+    min-height: 0;
+  }
+  .pilot {
+    top: auto;
+    bottom: -4%;
+  }
+  .insignia {
+    width: 98%;
+    top: 52%;
+    height: 36vw;
+    max-height: none;
+  }
+  .level {
+    font-size: clamp(11px, 3.05vw, 17px);
+  }
+  .level-left {
+    bottom: -18%;
+    left: 3.2%;
+  }
+  .level-left svg {
+    display: none;
+  }
+  .level-right {
+    top: -11%;
+    right: 3%;
+  }
+  .level-right i {
+    display: none;
+  }
+  .skyline {
+    object-position: 56% center;
+    filter: saturate(1.4) brightness(0.98);
+  }
+  .backdrop {
+    max-height: none;
+    height: clamp(535px, 157vw, 785px);
+    mask-image: linear-gradient(black 66%, transparent);
+  }
+  .grain {
+    bottom: -8%;
+    background: linear-gradient(transparent 75%, #03030a);
+  }
+  .briefings {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 34px;
+  }
+  .glass {
+    min-height: auto;
+    --chamfer: 15px;
+  }
+  .panel-face {
+    padding: 18px 20px;
+  }
+  .panel-title {
+    font-size: clamp(15px, 4vw, 20px);
+  }
+  .panel-copy {
+    line-height: 1.4;
+    font-size: 14px;
+  }
+  .hazard .panel-face {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+  }
+  .danger {
+    font-size: 15px;
+    padding-inline: 0.66em;
+  }
+  .hazard i {
+    flex: 1;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) and (min-width: 641px) {
+  .scene {
+    --size: 510px;
+    height: 450px;
+  }
+  .insignia {
+    height: 27vw;
+    max-height: 204px;
+  }
+}

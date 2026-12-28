@@ -14,6 +14,7 @@ import { initLightbox } from "./lightbox.js";
 import { initTerminal } from "./terminal.js";
 import { initGlitch } from "./glitch.js";
 import { initCards } from "./cards.js";
+import { initCommandCenter } from "./commands.js";
 
 /**
  * The astronaut loop is the heaviest asset on the page, so it only loads on
@@ -74,6 +75,7 @@ function boot() {
   initJourney();
   initLightbox();
   initTerminal();
+  initCommandCenter();
   initGlitch();
   initCards();
   initPilot();

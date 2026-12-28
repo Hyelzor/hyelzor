@@ -46,6 +46,7 @@ assets/
     lightbox.js            laboratory viewer
     terminal.js            contact form: validation, endpoint or mailto
     glitch.js              occasional glitch accents
+    commands.js            command center: navigation + system commands
   img/                     responsive WebP artwork (1280 → 3840 wide)
   video/                   astronaut loop (WebM + MP4, 512 KB)
   fonts/                   self-hosted variable fonts (62 KB total)
@@ -67,6 +68,20 @@ Everything is plain HTML. Sections are marked with comments and stable ids:
 | Timeline dates | `.journey__year` in each `.journey__node` | Empty by default and hidden by CSS. Add `2024`, `Phase II`, etc. |
 | Social links | `.footer__col` in the footer | A commented example is ready. |
 | Metadata | `<head>` | Title, description, Open Graph image (`assets/img/og.jpg`). |
+
+## Command center
+
+`Cmd K` / `Ctrl K`, the header chip or the footer link opens the palette. It
+lists the seven sections plus three commands that do real work:
+
+| Command | Effect |
+| --- | --- |
+| `system.info` | Viewport, pointer, motion, theme, load time and request weight for the current session |
+| `theme.toggle` | Swaps the palette for the flat "noir" variant; remembered in `localStorage` |
+| `effects.toggle` | Pauses decorative motion, parallax and the custom cursor; remembered too |
+
+Commands live at the top of `assets/js/commands.js`. Each entry needs a `run`
+handler, so nothing in the list can be decorative.
 
 ## Art direction
 

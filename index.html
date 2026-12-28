@@ -70,7 +70,16 @@
       </style>
     </noscript>
     <script>
-      document.documentElement.classList.add("js");
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          if (localStorage.getItem("hyelzor:theme") === "noir") root.dataset.theme = "noir";
+          if (localStorage.getItem("hyelzor:effects") === "off") root.classList.add("is-effects-off");
+        } catch (error) {
+          /* storage can be blocked; the defaults still apply */
+        }
+      })();
     </script>
   </head>
 
@@ -114,6 +123,19 @@
           <a class="nav__link" href="#lab">Lab</a>
           <a class="nav__link" href="#journey">Journey</a>
         </nav>
+
+        <button
+          class="cmdk-trigger"
+          type="button"
+          data-cmdk-open
+          aria-haspopup="dialog"
+          aria-label="Open command center"
+          aria-keyshortcuts="Meta+K Control+K"
+        >
+          <span class="cmdk-trigger__glyph" aria-hidden="true">&gt;_</span>
+          <span class="cmdk-trigger__label">Command</span>
+          <kbd data-cmdk-key>Ctrl K</kbd>
+        </button>
 
         <a class="btn btn--primary btn--sm header-cta" href="#contact" data-magnetic>
           Let&rsquo;s talk
@@ -877,6 +899,10 @@
               <span class="footer__title">System</span>
               <span>Built with vanilla HTML, CSS &amp; JS</span>
               <span>No frameworks &middot; No trackers</span>
+              <button class="footer__cmdk" type="button" data-cmdk-open aria-haspopup="dialog">
+                Command center
+                <kbd data-cmdk-key>Ctrl K</kbd>
+              </button>
             </div>
           </div>
         </div>
@@ -894,6 +920,53 @@
         </div>
       </div>
     </footer>
+
+    <!-- ====================================================================
+         Command center
+         ==================================================================== -->
+    <div class="cmdk" data-cmdk hidden aria-hidden="true">
+      <div class="cmdk__scrim" data-cmdk-close></div>
+      <div class="cmdk__panel" role="dialog" aria-modal="true" aria-labelledby="cmdk-title" data-cmdk-panel>
+        <div class="cmdk__head">
+          <span class="cmdk__glyph" aria-hidden="true">&gt;_</span>
+          <h2 class="cmdk__title" id="cmdk-title">HYELZOR Command Center</h2>
+          <span class="cmdk__state" data-cmdk-state>System ready</span>
+          <button class="cmdk__close" type="button" data-cmdk-close aria-label="Close command center">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="cmdk__field">
+          <label class="visually-hidden" for="cmdk-input">Search commands</label>
+          <input
+            class="cmdk__input"
+            id="cmdk-input"
+            type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="cmdk-list"
+            aria-autocomplete="list"
+            aria-describedby="cmdk-help"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="type a command or section"
+            data-cmdk-input
+          />
+        </div>
+
+        <ul class="cmdk__list" id="cmdk-list" role="listbox" aria-label="Commands" data-cmdk-list></ul>
+        <p class="cmdk__empty" data-cmdk-empty hidden>No matching command.</p>
+        <div class="cmdk__output" data-cmdk-output aria-live="polite" hidden></div>
+
+        <p class="cmdk__help" id="cmdk-help">
+          <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate</span>
+          <span><kbd>&crarr;</kbd> run</span>
+          <span><kbd>esc</kbd> close</span>
+        </p>
+      </div>
+    </div>
 
     <!-- ====================================================================
          Lightbox

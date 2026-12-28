@@ -98,6 +98,7 @@
   --z-raise: 2;
   --z-header: 260;
   --z-progress: 270;
+  --z-cmdk: 275;
   --z-cursor: 280;
   --z-nav: 240;
   --z-preloader: 300;
@@ -111,4 +112,26 @@
     --fs-3xl: clamp(4.75rem, 3.2vw, 6.5rem);
     --fs-xl: 2.2rem;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Alternate theme — "noir" flattens the atmospheric gradients and pushes the
+   surface to pure black. Switched from the command center, remembered locally.
+   -------------------------------------------------------------------------- */
+html[data-theme="noir"] {
+  --bg: #000000;
+  --bg-soft: #000000;
+  --bg-raise: #050507;
+  --glass: rgba(0, 0, 0, 0.74);
+  --glass-strong: rgba(0, 0, 0, 0.94);
+  --line: rgba(245, 245, 255, 0.13);
+  --line-strong: rgba(245, 245, 255, 0.26);
+}
+
+html[data-theme="noir"] body::before {
+  opacity: 0.4;
+}
+
+html[data-theme="noir"] body::after {
+  opacity: 0.3;
 }

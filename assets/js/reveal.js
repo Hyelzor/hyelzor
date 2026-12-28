@@ -2,7 +2,7 @@
  * Scroll reveals. Elements opt in with [data-reveal]; containers marked with
  * [data-stagger] hand their children an incremental delay.
  */
-import { $, $$, onScroll, prefersReducedMotion } from "./core.js";
+import { $, $$, effectsOff, onScroll, prefersReducedMotion } from "./core.js";
 
 export function initReveal() {
   const items = $$("[data-reveal]");
@@ -106,7 +106,7 @@ export function initParallax() {
   window.addEventListener(
     "pointermove",
     (event) => {
-      if (!active || event.pointerType === "touch") return;
+      if (!active || event.pointerType === "touch" || effectsOff()) return;
       targetX = (event.clientX / window.innerWidth - 0.5) * 2;
       targetY = (event.clientY / window.innerHeight - 0.5) * 2;
     },

@@ -23,6 +23,9 @@ export const matches = (query) => window.matchMedia(query).matches;
 
 export const prefersReducedMotion = () => matches(media.reducedMotion);
 
+/* Decorative motion can also be switched off by hand from the command center. */
+export const effectsOff = () => document.documentElement.classList.contains("is-effects-off");
+
 export const hasFinePointer = () => matches(media.finePointer);
 
 export const onMediaChange = (query, handler) => {

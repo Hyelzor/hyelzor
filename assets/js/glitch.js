@@ -2,7 +2,7 @@
  * Occasional glitch accents. One element at a time, only while visible, never
  * for reduced-motion visitors.
  */
-import { $, $$, prefersReducedMotion } from "./core.js";
+import { $, $$, effectsOff, prefersReducedMotion } from "./core.js";
 
 export function initGlitch() {
   if (prefersReducedMotion()) return;
@@ -38,6 +38,11 @@ export function initGlitch() {
   };
 
   const fire = () => {
+    if (effectsOff()) {
+      schedule(4200 + Math.random() * 5200);
+      return;
+    }
+
     const pool = Array.from(visible);
     if (pool.length) {
       const target = pool[Math.floor(Math.random() * pool.length)];

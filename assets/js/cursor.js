@@ -2,7 +2,7 @@
  * Scanner cursor: a lerped ring with a snapping dot, contextual labels and
  * magnetic hover targets. Disabled for touch, coarse pointers and reduced motion.
  */
-import { $, $$, hasFinePointer, lerp, onFrame, prefersReducedMotion } from "./core.js";
+import { $, $$, effectsOff, hasFinePointer, lerp, onFrame, prefersReducedMotion } from "./core.js";
 
 const VIEW_SELECTOR = ".work-card, [data-lightbox]";
 
@@ -38,7 +38,7 @@ export function initCursor() {
     (event) => {
       pointerX = event.clientX;
       pointerY = event.clientY;
-      if (event.pointerType === "touch") return;
+      if (event.pointerType === "touch" || effectsOff()) return;
       root.classList.add("has-cursor");
 
       const target = event.target instanceof Element ? event.target : null;

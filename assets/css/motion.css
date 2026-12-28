@@ -123,7 +123,7 @@
 }
 
 .js.is-ready .hero__pilot {
-  animation: pilot-in 1.8s var(--ease-out) 0.2s backwards;
+  animation: pilot-in 1.2s var(--ease-out) 0.1s backwards;
 }
 
 @keyframes rise-in {

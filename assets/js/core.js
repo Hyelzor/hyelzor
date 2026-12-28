@@ -116,6 +116,34 @@ export function onScroll(callback) {
 }
 
 /* -------------------------------------------------------------------------
+   Effects switch
+   ------------------------------------------------------------------------- */
+const state = { effects: true };
+
+export const effectsEnabled = () => state.effects;
+
+export function setEffectsEnabled(value) {
+  state.effects = Boolean(value);
+  document.documentElement.classList.toggle("effects-off", !state.effects);
+  try {
+    window.localStorage.setItem("hyelzor:effects", state.effects ? "on" : "off");
+  } catch (error) {
+    /* storage may be unavailable */
+  }
+}
+
+export function restoreEffects() {
+  try {
+    if (window.localStorage.getItem("hyelzor:effects") === "off") {
+      state.effects = false;
+      document.documentElement.classList.add("effects-off");
+    }
+  } catch (error) {
+    /* storage may be unavailable */
+  }
+}
+
+/* -------------------------------------------------------------------------
    Misc
    ------------------------------------------------------------------------- */
 export const prefersReducedData = () => {

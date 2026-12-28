@@ -5,6 +5,7 @@
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,7 +39,26 @@ const TYPES = {
   ".map": "application/json; charset=utf-8",
 };
 
-const send = (response, status, body, headers = {}) => {
+const COMPRESSIBLE = new Set([".html", ".css", ".js", ".mjs", ".json", ".svg", ".txt", ".xml"]);
+
+const send = (request, response, status, body, headers = {}) => {
+  const type = headers["Content-Type"] || "";
+  const acceptsGzip = String(request.headers["accept-encoding"] || "").includes("gzip");
+  const isCompressible = [...COMPRESSIBLE].some((extension) => type.includes(extension.slice(1)));
+
+  if (acceptsGzip && isCompressible && body.length > 512) {
+    const compressed = gzipSync(body, { level: 6 });
+    response.writeHead(status, {
+      "Cache-Control": "no-cache",
+      Vary: "Accept-Encoding",
+      "Content-Encoding": "gzip",
+      ...headers,
+      "Content-Length": compressed.length,
+    });
+    response.end(compressed);
+    return;
+  }
+
   response.writeHead(status, { "Cache-Control": "no-cache", ...headers });
   response.end(body);
 };
@@ -51,13 +71,13 @@ const server = createServer(async (request, response) => {
 
     const filePath = resolve(join(ROOT, normalize(pathname)));
     if (filePath !== ROOT && !filePath.startsWith(ROOT + sep)) {
-      send(response, 403, "Forbidden");
+      send(request, response, 403, "Forbidden");
       return;
     }
 
     const info = await stat(filePath).catch(() => null);
     if (!info || !info.isFile()) {
-      send(response, 404, "Not found");
+      send(request, response, 404, "Not found");
       return;
     }
 
@@ -81,14 +101,14 @@ const server = createServer(async (request, response) => {
     }
 
     const body = await readFile(filePath);
-    send(response, 200, body, {
+    send(request, response, 200, body, {
       "Content-Type": type,
       "Content-Length": body.length,
       "Accept-Ranges": "bytes",
     });
   } catch (error) {
     console.error(error);
-    send(response, 500, "Server error");
+    send(request, response, 500, "Server error");
   }
 });
 

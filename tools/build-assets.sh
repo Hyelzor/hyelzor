@@ -19,6 +19,11 @@ convert "$SRC/a03.webp" -resize 1920x1080^ -gravity center -extent 1920x1080 -qu
 convert "$SRC/a03.webp" "${UPSCALE[@]}" -resize 2560x1440^ -gravity center -extent 2560x1440 "${SHARPEN[@]}" -quality 78 "$IMG/hero-city-2560.webp"
 convert "$SRC/a03.webp" "${UPSCALE[@]}" -resize 3840x2160^ -gravity center -extent 3840x2160 "${SHARPEN[@]}" -quality 76 "$IMG/hero-city-3840.webp"
 
+# AVIF for the hero (smaller than WebP, used as the first <source>)
+for width in 1280 1920 2560 3840; do
+  ffmpeg -v quiet -y -i "$IMG/hero-city-$width.webp" -c:v libsvtav1 -still-picture 1 -crf 33 -preset 8 -pix_fmt yuv420p "$IMG/hero-city-$width.avif"
+done
+
 # --- selected work (3:2) -----------------------------------------------------
 work() { # name source
   convert "$SRC/$2" -resize 1600x1067^ -gravity center -extent 1600x1067 -quality 84 "$IMG/work-$1-1600.webp"
@@ -42,7 +47,7 @@ convert "$SRC/a06.webp" -resize 1000x1250^ -gravity center -extent 1000x1250 -qu
 convert "$SRC/a06.webp" -resize 600x750^  -gravity center -extent 600x750  -quality 80 "$IMG/identity-600.webp"
 
 # --- logo lockup (2x / 3x) ---------------------------------------------------
-convert "$SRC/a02.png" "${UPSCALE[@]}" -resize 200% "${SHARPEN[@]}" -define webp:lossless=true "$IMG/logo-2x.webp"
+convert "$SRC/a02.png" "${UPSCALE[@]}" -resize 200% "${SHARPEN[@]}" -quality 88 -define webp:alpha-quality=100 "$IMG/logo-2x.webp"
 cp "$SRC/a01.png" "$IMG/favicon.png"
 
 # --- astronaut video ---------------------------------------------------------

@@ -1,8 +1,14 @@
 /**
- * HYELZOR 2.0 — entry point.
+ * HYELZOR 3.0 — entry point.
  * Wires the independent modules together; each one owns a single behaviour.
  */
-import { $, prefersReducedData, prefersReducedMotion } from "./core.js";
+import {
+  $,
+  effectsEnabled,
+  prefersReducedData,
+  prefersReducedMotion,
+  restoreEffects,
+} from "./core.js";
 import { initPreloader } from "./preloader.js";
 import { initCursor } from "./cursor.js";
 import { initParallax, initReveal, initScrollProgress } from "./reveal.js";
@@ -13,7 +19,12 @@ import { initJourney } from "./journey.js";
 import { initLightbox } from "./lightbox.js";
 import { initTerminal } from "./terminal.js";
 import { initGlitch } from "./glitch.js";
-import { initCards } from "./cards.js";
+import { initToast } from "./toast.js";
+import { initTransitions } from "./transitions.js";
+import { initCommands } from "./commands.js";
+import { initProjects } from "./projects.js";
+import { initSound } from "./sound.js";
+import { initSecrets } from "./secrets.js";
 
 /**
  * The astronaut loop is the heaviest asset on the page, so it only loads on
@@ -29,6 +40,10 @@ function initPilot() {
     window.matchMedia("(min-width: 720px)").matches;
 
   if (!capable) return;
+
+  const wrapper = video.parentElement;
+
+  video.addEventListener("playing", () => wrapper?.classList.add("is-playing"), { once: true });
 
   const play = () => {
     const attempt = video.play();
@@ -62,7 +77,21 @@ function initYear() {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
+function applyStoredTheme() {
+  try {
+    if (window.localStorage.getItem("hyelzor:theme") === "ember") {
+      document.documentElement.dataset.theme = "ember";
+    }
+  } catch (error) {
+    /* storage may be unavailable */
+  }
+}
+
 function boot() {
+  restoreEffects();
+  applyStoredTheme();
+
+  initToast();
   initPreloader();
   initNav();
   initCursor();
@@ -75,9 +104,18 @@ function boot() {
   initLightbox();
   initTerminal();
   initGlitch();
-  initCards();
+  initTransitions();
+  initProjects();
+  initCommands();
+  initSound();
+  initSecrets();
   initPilot();
   initYear();
+
+  // A single place to know whether the heavy layer is allowed to run.
+  document.addEventListener("hyelzor:effects", () => {
+    if (!effectsEnabled()) document.documentElement.classList.remove("has-cursor");
+  });
 }
 
 boot();

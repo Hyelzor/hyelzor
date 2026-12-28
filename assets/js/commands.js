@@ -336,6 +336,8 @@ export function initCommandCenter() {
   });
 
   document.addEventListener("keydown", (event) => {
+    if (document.documentElement.classList.contains("intro-open")) return;
+
     const key = event.key.toLowerCase();
 
     if ((event.metaKey || event.ctrlKey) && !event.altKey && key === "k") {

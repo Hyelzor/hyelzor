@@ -8,7 +8,7 @@ import { $, clamp, onFrame, padNumber, prefersReducedMotion } from "./core.js";
 const MIN_DURATION = 900;
 const MAX_DURATION = 4200;
 
-export function initPreloader() {
+export function initPreloader(onComplete) {
   const root = $("[data-preloader]");
   if (!root) return;
 
@@ -44,9 +44,8 @@ export function initPreloader() {
     finished = true;
     window.clearTimeout(failsafe);
     root.classList.add("is-done");
-    document.documentElement.classList.add("is-ready");
-    document.dispatchEvent(new CustomEvent("hyelzor:ready"));
     window.setTimeout(() => root.remove(), 1000);
+    if (typeof onComplete === "function") onComplete();
   };
 
   // Failsafe: never let a throttled frame loop trap the visitor behind the

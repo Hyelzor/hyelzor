@@ -4,6 +4,7 @@
  */
 import { $, prefersReducedData, prefersReducedMotion } from "./core.js";
 import { initPreloader } from "./preloader.js";
+import { initIntro } from "./intro.js";
 import { initCursor } from "./cursor.js";
 import { initParallax, initReveal, initScrollProgress } from "./reveal.js";
 import { initNav } from "./nav.js";
@@ -64,8 +65,19 @@ function initYear() {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
+function markReady() {
+  document.documentElement.classList.add("is-ready");
+  document.dispatchEvent(new CustomEvent("hyelzor:ready"));
+}
+
 function boot() {
-  initPreloader();
+  const intro = initIntro();
+
+  initPreloader(() => {
+    if (intro.active) intro.play(markReady);
+    else markReady();
+  });
+
   initNav();
   initCursor();
   initReveal();

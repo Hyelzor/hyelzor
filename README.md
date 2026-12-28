@@ -36,6 +36,7 @@ assets/
     main.js                entry point, wires the modules below
     core.js                DOM helpers, shared rAF ticker, scroll bus
     preloader.js           load sequence tied to fonts + hero image
+    intro.js               entry manifesto + enter gate
     cursor.js              scanner cursor + magnetic buttons
     reveal.js              scroll reveals, scroll progress, mouse parallax
     nav.js                 header state, nav indicator, scroll spy, mobile menu
@@ -54,6 +55,21 @@ assets/
   fonts/                   self-hosted variable fonts (62 KB total)
 tools/build-assets.sh      reproducible image/video pipeline
 ```
+
+## Entry sequence
+
+The page loads behind the preloader, then plays the HYELZOR manifesto once per
+session before handing over to the hero:
+
+1. Preloader — tied to fonts and the hero image.
+2. Manifesto — eight lines, staggered.
+3. **Enter experience** — or skip, or press Escape / Enter.
+
+The copy lives in the `[data-intro]` block in `index.html`; each line is one
+`p.intro__line`. Nothing behind the gate is focusable until it closes, the
+hero's entrance runs only after entering, and `prefers-reduced-motion` shows
+the whole manifesto at once. A visitor who reloads in the same tab goes
+straight in — the seen flag is kept in `sessionStorage`.
 
 ## Editing content
 

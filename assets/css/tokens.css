@@ -100,7 +100,8 @@
   --z-progress: 270;
   --z-cmdk: 275;
   --z-float: 250;
-  --z-cursor: 280;
+  --z-intro: 290;
+  --z-cursor: 295;
   --z-nav: 240;
   --z-preloader: 300;
 }

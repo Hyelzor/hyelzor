@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HYELZOR — Creative Developer &amp; Digital Artist</title>
+    <meta
+      name="description"
+      content="HYELZOR is a creative portfolio of cinematic interfaces, motion systems and speculative worlds. A digital identity built from light, code and atmosphere."
+    />
+    <meta name="theme-color" content="#030309" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HYELZOR — Creative Developer &amp; Digital Artist" />
+    <meta
+      property="og:description"
+      content="Cinematic interfaces, motion systems and speculative worlds. A portfolio from the year 2077."
+    />
+    <meta property="og:image" content="assets/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HYELZOR — a neon city beneath an astronaut" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/img/favicon.png" />
+
+    <link
+      rel="preload"
+      href="assets/fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/hero-city-1920.webp"
+      imagesrcset="assets/img/hero-city-1280.webp 1280w, assets/img/hero-city-1920.webp 1920w, assets/img/hero-city-2560.webp 2560w, assets/img/hero-city-3840.webp 3840w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/sections.css" />
+    <link rel="stylesheet" href="assets/css/motion.css" />
+
+    <style>
+      html {
+        background: #030309;
+      }
+    </style>
+    <noscript>
+      <style>
+        .preloader,
+        .cursor,
+        .cursor-dot {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ====================================================================
+         Preloader — brand lockup, scan sweep and load percentage
+         ==================================================================== -->
+    <div class="preloader" data-preloader aria-hidden="true">
+      <div class="preloader__inner">
+        <img class="preloader__logo" src="assets/img/logo-2x.webp" alt="" width="231" height="78" decoding="async" />
+        <div class="preloader__meta">
+          <span data-preloader-label>Initialising</span>
+          <span class="preloader__pct" data-preloader-pct>000%</span>
+        </div>
+        <div class="preloader__bar"><i></i></div>
+      </div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><i data-progress-bar></i></div>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor__label" data-cursor-label>Open</span></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         Header
+         ==================================================================== -->
+    <header class="site-header" data-header>
+      <div class="container site-header__inner">
+        <a class="brand" href="#home" aria-label="HYELZOR — home">
+          <img src="assets/img/logo-2x.webp" alt="HYELZOR" width="231" height="78" />
+        </a>
+
+        <nav class="nav" data-nav aria-label="Primary">
+          <span class="nav__indicator" data-nav-indicator aria-hidden="true"></span>
+          <a class="nav__link" href="#identity">Identity</a>
+          <a class="nav__link" href="#matrix">Matrix</a>
+          <a class="nav__link" href="#work">Work</a>
+          <a class="nav__link" href="#lab">Lab</a>
+          <a class="nav__link" href="#journey">Journey</a>
+        </nav>
+
+        <a class="btn btn--primary btn--sm header-cta" href="#contact" data-magnetic>
+          Let&rsquo;s talk
+        </a>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-overlay" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nav-overlay" id="nav-overlay" data-nav-overlay aria-hidden="true">
+      <nav aria-label="Mobile">
+        <a class="nav-overlay__link" href="#identity"><span>01</span> Identity</a>
+        <a class="nav-overlay__link" href="#matrix"><span>02</span> Matrix</a>
+        <a class="nav-overlay__link" href="#work"><span>03</span> Work</a>
+        <a class="nav-overlay__link" href="#lab"><span>04</span> Lab</a>
+        <a class="nav-overlay__link" href="#journey"><span>05</span> Journey</a>
+        <a class="nav-overlay__link" href="#contact"><span>06</span> Contact</a>
+      </nav>
+      <div class="nav-overlay__foot">
+        <span class="status"><i class="status__dot"></i> Available for select projects</span>
+        <a class="link-line" href="#contact">Open a channel</a>
+      </div>
+    </div>
+
+    <main class="site-main" id="main">
+      <!-- ==================================================================
+           HERO
+           ================================================================== -->
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero__media" data-parallax data-depth="0.05">
+          <img
+            src="assets/img/hero-city-1920.webp"
+            srcset="
+              assets/img/hero-city-1280.webp 1280w,
+              assets/img/hero-city-1920.webp 1920w,
+              assets/img/hero-city-2560.webp 2560w,
+              assets/img/hero-city-3840.webp 3840w
+            "
+            sizes="100vw"
+            width="1920"
+            height="1080"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__grade" aria-hidden="true"></div>
+        <div class="hero__grid" aria-hidden="true" data-parallax data-depth="0.1"><i></i></div>
+
+        <div class="hero__wordmark" aria-hidden="true" data-parallax data-depth="0.14">
+          <span data-text="HYELZOR">HYELZOR</span>
+        </div>
+
+        <div class="hero__pilot" aria-hidden="true" data-parallax data-depth="0.2">
+          <span class="hero__pilot-glow"></span>
+          <video
+            data-pilot
+            poster="assets/img/pilot-poster.webp"
+            muted
+            loop
+            playsinline
+            preload="none"
+            tabindex="-1"
+          >
+            <source src="assets/video/pilot-720.webm" type="video/webm" />
+            <source src="assets/video/pilot-720.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="container hero__inner">
+          <p class="eyebrow"><span class="eyebrow__index">00</span> Creative portfolio &middot; 2077</p>
+          <h1 class="hero__lede" id="hero-title">Cinematic interfaces, built with light, motion and code.</h1>
+          <p class="hero__sub">
+            I design and build digital worlds that behave like film &mdash; paced, lit and scored &mdash;
+            without giving up speed, clarity or craft.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#work" data-magnetic>
+              <span class="btn__dot" aria-hidden="true"></span>
+              Explore my work
+              <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact" data-magnetic>
+              Contact me
+              <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M4 12 12 4M5 4h7v7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+          <div class="hero__meta">
+            <span class="status"><i class="status__dot" aria-hidden="true"></i> Available for select projects</span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span>Node 07 &middot; Orbit 03</span>
+          </div>
+        </div>
+
+        <div class="hero__hud hero__hud--left" aria-hidden="true">
+          <span>Sys <b>online</b></span>
+          <span>Sector <b>07 / night</b></span>
+          <span>Signal <b>98%</b></span>
+        </div>
+        <div class="hero__hud hero__hud--right" aria-hidden="true">
+          <span class="hero__scroll">Scroll to enter <i></i></span>
+        </div>
+        <div class="hero__rail" aria-hidden="true">HYELZOR &middot; DIGITAL IDENTITY &middot; MMXXVII</div>
+      </section>
+
+      <!-- Marquee ---------------------------------------------------------- -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span class="marquee__item">Creative development</span>
+            <span class="marquee__item">Motion systems</span>
+            <span class="marquee__item">3D environments</span>
+            <span class="marquee__item">Generative art</span>
+            <span class="marquee__item">Art direction</span>
+            <span class="marquee__item">Interface design</span>
+            <span class="marquee__item">Worldbuilding</span>
+          </div>
+          <div class="marquee__group">
+            <span class="marquee__item">Creative development</span>
+            <span class="marquee__item">Motion systems</span>
+            <span class="marquee__item">3D environments</span>
+            <span class="marquee__item">Generative art</span>
+            <span class="marquee__item">Art direction</span>
+            <span class="marquee__item">Interface design</span>
+            <span class="marquee__item">Worldbuilding</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           IDENTITY
+           ================================================================== -->
+      <section class="section identity section--violet" id="identity" aria-labelledby="identity-title">
+        <span class="section__index" aria-hidden="true">01</span>
+        <div class="container">
+          <div class="identity__grid">
+            <figure class="holo" data-reveal="curtain">
+              <picture>
+                <source media="(min-width: 900px)" srcset="assets/img/identity-1000.webp" />
+                <img
+                  src="assets/img/identity-600.webp"
+                  width="1000"
+                  height="1250"
+                  alt="A lone figure in a dark cyberpunk environment, lit by a distant neon glow."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <span class="holo__scan" aria-hidden="true"></span>
+              <span class="holo__frame" aria-hidden="true"></span>
+              <span class="holo__hud holo__hud--tl" aria-hidden="true"><b>ID / HYELZOR</b> Profile 01</span>
+              <span class="holo__hud holo__hud--br" aria-hidden="true"><b>Signal locked</b> 100%</span>
+            </figure>
+
+            <div class="identity__copy" data-stagger>
+              <div class="section-head">
+                <p class="eyebrow" data-reveal><span class="eyebrow__index">01</span> Digital identity</p>
+                <h2 class="section-head__title" id="identity-title" data-reveal="mask">
+                  A signal from 2077, compiled in the present.
+                </h2>
+                <p class="section-head__lead" data-reveal>
+                  HYELZOR is a creative practice sitting between interface design, motion and code &mdash;
+                  building digital places that feel inhabited rather than assembled.
+                </p>
+              </div>
+
+              <div class="identity__text" data-reveal>
+                <p>
+                  The work starts with atmosphere: a colour temperature, a horizon line, the way light
+                  falls on a surface. From there it becomes structure &mdash; grids, systems, states and
+                  the thousand small decisions that keep a page fast, legible and calm under all that glow.
+                </p>
+                <p>
+                  Every project is built end to end: art direction, interaction design, front-end
+                  engineering and the performance budget that keeps the whole thing honest.
+                </p>
+              </div>
+
+              <blockquote class="identity__quote" data-reveal>
+                Design for the half-second before understanding.
+                <cite>Working principle</cite>
+              </blockquote>
+
+              <dl class="def-list" data-reveal>
+                <div>
+                  <dt>Designation</dt>
+                  <dd>HYELZOR</dd>
+                </div>
+                <div>
+                  <dt>Discipline</dt>
+                  <dd>Interface, motion &amp; 3D</dd>
+                </div>
+                <div>
+                  <dt>Focus</dt>
+                  <dd>Cinematic web experiences</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>Open to select collaborations</dd>
+                </div>
+              </dl>
+
+              <ul class="identity__interests tag-row" data-reveal aria-label="Interests">
+                <li><span class="chip">Worldbuilding</span></li>
+                <li><span class="chip">Generative art</span></li>
+                <li><span class="chip">Sound design</span></li>
+                <li><span class="chip">Typography</span></li>
+                <li><span class="chip">Neon architecture</span></li>
+                <li><span class="chip">Machine learning</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           MATRIX
+           ================================================================== -->
+      <section class="section matrix" id="matrix" aria-labelledby="matrix-title">
+        <span class="section__index" aria-hidden="true">02</span>
+        <div class="container">
+          <div class="head-split">
+            <div class="section-head">
+              <p class="eyebrow" data-reveal><span class="eyebrow__index">02</span> Skills matrix</p>
+              <h2 class="section-head__title" id="matrix-title" data-reveal="mask">Systems, not tricks.</h2>
+            </div>
+            <p class="section-head__lead" data-reveal>
+              A working stack measured in capability rather than keywords. Hover or focus a module to
+              inspect what it actually covers.
+            </p>
+          </div>
+
+          <div class="matrix__grid">
+            <div class="radar" data-radar data-reveal="scale">
+              <svg viewBox="0 0 400 400" role="img" aria-label="Radar chart of skill coverage">
+                <g data-radar-grid></g>
+                <g data-radar-wedges></g>
+                <polygon class="radar__shape" data-radar-shape points=""></polygon>
+                <circle class="radar__core" cx="200" cy="200" r="54" aria-hidden="true"></circle>
+                <g data-radar-dots></g>
+                <g data-radar-labels></g>
+              </svg>
+            </div>
+
+            <ul class="skills" data-skills>
+              <li class="skill" data-skill data-level="94" tabindex="0"
+                  data-note="Design systems, layout, typography and component architecture across desktop and 4K.">
+                <span class="skill__idx">01</span>
+                <span class="skill__name">Interface design</span>
+                <span class="skill__value">94</span>
+                <span class="skill__bar"><i></i></span>
+                <p class="skill__note">Design systems, layout, typography and component architecture across desktop and 4K.</p>
+              </li>
+              <li class="skill" data-skill data-level="91" tabindex="0"
+                  data-note="Semantic HTML, modern CSS, vanilla ES modules and framework work where it earns its weight.">
+                <span class="skill__idx">02</span>
+                <span class="skill__name">Creative development</span>
+                <span class="skill__value">91</span>
+                <span class="skill__bar"><i></i></span>
+                <p class="skill__note">Semantic HTML, modern CSS, vanilla ES modules and framework work where it earns its weight.</p>
+              </li>
+              <li class="skill" data-skill data-level="88" tabindex="0"
+                  data-note="Scroll choreography, timed transitions and interaction detail held at sixty frames per second.">
+                <span class="skill__idx">03</span>
+                <span class="skill__name">Motion &amp; interaction</span>
+                <span class="skill__value">88</span>
+                <span class="skill__bar"><i></i></span>
+                <p class="skill__note">Scroll choreography, timed transitions and interaction detail held at sixty frames per second.</p>
+              </li>
+              <li class="skill" data-skill data-level="82" tabindex="0"
+                  data-note="Composition, lighting, asset preparation and real-time scene tuning for the web.">
+                <span class="skill__idx">04</span>
+                <span class="skill__name">3D &amp; environments</span>
+                <span class="skill__value">82</span>
+                <span class="skill__bar"><i></i></span>
+                <p class="skill__note">Composition, lighting, asset preparation and real-time scene tuning for the web.</p>
+              </li>
+              <li class="skill" data-skill data-level="86" tabindex="0"
+                  data-note="Diffusion pipelines, prompt systems and generative texture work used as raw material, not finish.">
+                <span class="skill__idx">05</span>
+                <span class="skill__name">AI &amp; generative</span>
+                <span class="skill__value">86</span>
+                <span class="skill__bar"><i></i></span>
+                <p class="skill__note">Diffusion pipelines, prompt systems and generative texture work used as raw material, not finish.</p>
+              </li>
+              <li class="skill" data-skill data-level="90" tabindex="0"
+                  data-note="Palette, grade, type and atmosphere — the decisions that make a screen feel like a place.">
+                <span class="skill__idx">06</span>
+                <span class="skill__name">Art direction</span>
+                <span class="skill__value">90</span>
+                <span class="skill__bar"><i></i></span>
+                <p class="skill__note">Palette, grade, type and atmosphere — the decisions that make a screen feel like a place.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORK
+           ================================================================== -->
+      <section class="section work section--magenta" id="work" aria-labelledby="work-title">
+        <span class="section__index" aria-hidden="true">03</span>
+        <div class="container">
+          <div class="head-split">
+            <div class="section-head">
+              <p class="eyebrow" data-reveal><span class="eyebrow__index">03</span> Project universe</p>
+              <h2 class="section-head__title" id="work-title" data-reveal="mask">Selected transmissions.</h2>
+            </div>
+            <p class="section-head__lead" data-reveal>
+              Concept studies and visual worlds from the HYELZOR archive. Open a card to read the
+              thinking behind it.
+            </p>
+          </div>
+
+          <div class="work__grid" data-stagger>
+            <!-- Card 01 — copy is editable; add href values to enable the links -->
+            <article class="work-card" data-tilt>
+              <div class="work-card__media" data-reveal="curtain">
+                <img
+                  src="assets/img/work-skyway-800.webp"
+                  srcset="assets/img/work-skyway-800.webp 800w, assets/img/work-skyway-1200.webp 1200w, assets/img/work-skyway-1600.webp 1600w"
+                  sizes="(max-width: 700px) 92vw, (max-width: 1000px) 46vw, 31vw"
+                  width="1600"
+                  height="1067"
+                  alt="A bright core of neon light suspended in a dark cityscape."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="work-card__glare" data-glare aria-hidden="true"></span>
+              </div>
+              <div class="work-card__body" data-reveal>
+                <div class="work-card__meta"><span>01 / Skyway</span><span class="work-card__status">Concept study</span></div>
+                <h3 class="work-card__title">Skyway</h3>
+                <p class="work-card__desc">
+                  A neon transit artery above a sleeping megacity &mdash; interface language, signage
+                  and light for a fictional transit system.
+                </p>
+                <ul class="tag-row" aria-label="Technologies">
+                  <li><span class="chip">Art direction</span></li>
+                  <li><span class="chip">UI system</span></li>
+                  <li><span class="chip">Motion</span></li>
+                </ul>
+                <div class="work-card__details" id="work-1-details">
+                  <div class="work-card__details-inner">
+                    <p>
+                      The study began with a single question: what does a transit map look like when
+                      the city is the interface? Signage, route logic and ambient light were designed
+                      as one continuous system, then stress-tested at 4K.
+                    </p>
+                    <dl class="work-card__spec">
+                      <dt>Scope</dt>
+                      <dd>Art direction, interface, motion</dd>
+                      <dt>Status</dt>
+                      <dd>Concept study &mdash; no public build</dd>
+                    </dl>
+                  </div>
+                </div>
+                <div class="work-card__actions">
+                  <button class="work-card__toggle" type="button" data-card-toggle aria-expanded="false" aria-controls="work-1-details">
+                    Details
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                      <path d="M2 4.5 6 8.5l4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <!-- Add a real URL to switch this slot to a live link:
+                       <a class="work-card__link" href="https://example.com" target="_blank" rel="noopener">Live preview ...</a> -->
+                  <span class="work-card__soon">Archive only</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="work-card" data-tilt>
+              <div class="work-card__media" data-reveal="curtain">
+                <img
+                  src="assets/img/work-tunnel-800.webp"
+                  srcset="assets/img/work-tunnel-800.webp 800w, assets/img/work-tunnel-1200.webp 1200w, assets/img/work-tunnel-1600.webp 1600w"
+                  sizes="(max-width: 700px) 92vw, (max-width: 1000px) 46vw, 31vw"
+                  width="1600"
+                  height="1067"
+                  alt="A diagonal beam of light cutting through a dark corridor."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="work-card__glare" data-glare aria-hidden="true"></span>
+              </div>
+              <div class="work-card__body" data-reveal>
+                <div class="work-card__meta"><span>02 / Tunnel</span><span class="work-card__status">Visual study</span></div>
+                <h3 class="work-card__title">Tunnel</h3>
+                <p class="work-card__desc">
+                  One beam, one corridor, and the sound of something approaching. An exercise in
+                  atmosphere built from almost no geometry.
+                </p>
+                <ul class="tag-row" aria-label="Technologies">
+                  <li><span class="chip">3D</span></li>
+                  <li><span class="chip">Lighting</span></li>
+                  <li><span class="chip">Sound design</span></li>
+                </ul>
+                <div class="work-card__details" id="work-2-details">
+                  <div class="work-card__details-inner">
+                    <p>
+                      Built as a lighting test: a single volumetric source, a narrow space and a slow
+                      camera. Everything that made the frame feel alive came from contrast and pacing
+                      rather than detail.
+                    </p>
+                    <dl class="work-card__spec">
+                      <dt>Scope</dt>
+                      <dd>Environment, lighting, sound</dd>
+                      <dt>Status</dt>
+                      <dd>Visual study &mdash; no public build</dd>
+                    </dl>
+                  </div>
+                </div>
+                <div class="work-card__actions">
+                  <button class="work-card__toggle" type="button" data-card-toggle aria-expanded="false" aria-controls="work-2-details">
+                    Details
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                      <path d="M2 4.5 6 8.5l4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <span class="work-card__soon">Archive only</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="work-card" data-tilt>
+              <div class="work-card__media" data-reveal="curtain">
+                <img
+                  src="assets/img/work-nightfall-800.webp"
+                  srcset="assets/img/work-nightfall-800.webp 800w, assets/img/work-nightfall-1200.webp 1200w, assets/img/work-nightfall-1600.webp 1600w"
+                  sizes="(max-width: 700px) 92vw, (max-width: 1000px) 46vw, 31vw"
+                  width="1600"
+                  height="1067"
+                  alt="A single figure silhouetted against a dark, luminous horizon."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="work-card__glare" data-glare aria-hidden="true"></span>
+              </div>
+              <div class="work-card__body" data-reveal>
+                <div class="work-card__meta"><span>03 / Nightfall</span><span class="work-card__status">Archive</span></div>
+                <h3 class="work-card__title">Nightfall</h3>
+                <p class="work-card__desc">
+                  Character-first lighting: one figure, one horizon, and a city that never quite
+                  resolves into detail.
+                </p>
+                <ul class="tag-row" aria-label="Technologies">
+                  <li><span class="chip">Composition</span></li>
+                  <li><span class="chip">Colour grade</span></li>
+                  <li><span class="chip">Environment</span></li>
+                </ul>
+                <div class="work-card__details" id="work-3-details">
+                  <div class="work-card__details-inner">
+                    <p>
+                      A study in restraint: keep the subject small, the light far away and the palette
+                      narrow. The result reads as a memory of a place rather than a rendering of one.
+                    </p>
+                    <dl class="work-card__spec">
+                      <dt>Scope</dt>
+                      <dd>Composition, grade, environment</dd>
+                      <dt>Status</dt>
+                      <dd>Archive &mdash; visual development</dd>
+                    </dl>
+                  </div>
+                </div>
+                <div class="work-card__actions">
+                  <button class="work-card__toggle" type="button" data-card-toggle aria-expanded="false" aria-controls="work-3-details">
+                    Details
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                      <path d="M2 4.5 6 8.5l4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <span class="work-card__soon">Archive only</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           LABORATORY
+           ================================================================== -->
+      <section class="section lab" id="lab" aria-labelledby="lab-title">
+        <span class="section__index" aria-hidden="true">04</span>
+        <div class="container container--wide">
+          <div class="head-split">
+            <div class="section-head">
+              <p class="eyebrow" data-reveal><span class="eyebrow__index">04</span> Creative laboratory</p>
+              <h2 class="section-head__title" id="lab-title" data-reveal="mask">Experiments without a brief.</h2>
+            </div>
+            <p class="section-head__lead" data-reveal>
+              AI studies, lighting tests and interface fragments. Open any piece to inspect it full size.
+            </p>
+          </div>
+
+          <div class="lab__grid" data-stagger>
+            <button class="lab-item" type="button" data-lightbox
+              data-src="assets/img/lab-nebula.webp"
+              data-title="Nebula Bloom"
+              data-meta="Generative study &middot; 07"
+              data-reveal="curtain">
+              <img src="assets/img/lab-nebula.webp" width="1600" height="1600" alt="A dense bloom of light radiating through darkness." loading="lazy" decoding="async" />
+              <span class="lab-item__caption">
+                <span><span class="lab-item__title">Nebula Bloom</span><span class="lab-item__kind">Generative &middot; Study 07</span></span>
+                <span class="lab-item__index">A1</span>
+              </span>
+            </button>
+
+            <button class="lab-item" type="button" data-lightbox
+              data-src="assets/img/lab-signal.webp"
+              data-title="Signal Drift"
+              data-meta="Lighting study &middot; 12"
+              data-reveal="curtain">
+              <img src="assets/img/lab-signal.webp" width="1600" height="1600" alt="A hard shaft of light diagonally crossing a dark space." loading="lazy" decoding="async" />
+              <span class="lab-item__caption">
+                <span><span class="lab-item__title">Signal Drift</span><span class="lab-item__kind">Lighting &middot; Study 12</span></span>
+                <span class="lab-item__index">A2</span>
+              </span>
+            </button>
+
+            <button class="lab-item" type="button" data-lightbox
+              data-src="assets/img/lab-drift.webp"
+              data-title="Umbra"
+              data-meta="Composition study &middot; 03"
+              data-reveal="curtain">
+              <img src="assets/img/lab-drift.webp" width="1600" height="1600" alt="A dark composition with a small cluster of light near the centre." loading="lazy" decoding="async" />
+              <span class="lab-item__caption">
+                <span><span class="lab-item__title">Umbra</span><span class="lab-item__kind">Composition &middot; Study 03</span></span>
+                <span class="lab-item__index">A3</span>
+              </span>
+            </button>
+
+            <button class="lab-item" type="button" data-lightbox
+              data-src="assets/img/lab-skyline.webp"
+              data-title="Skyline Fracture"
+              data-meta="Interface study &middot; 21"
+              data-reveal="curtain">
+              <img src="assets/img/lab-skyline.webp" width="1600" height="1600" alt="A neon city skyline fractured by reflections and haze." loading="lazy" decoding="async" />
+              <span class="lab-item__caption">
+                <span><span class="lab-item__title">Skyline Fracture</span><span class="lab-item__kind">Interface &middot; Study 21</span></span>
+                <span class="lab-item__index">A4</span>
+              </span>
+            </button>
+
+            <button class="lab-item" type="button" data-lightbox
+              data-src="assets/img/lab-pilot.webp"
+              data-title="Pilot Idle"
+              data-meta="Motion capture &middot; 01"
+              data-reveal="curtain">
+              <img src="assets/img/lab-pilot.webp" width="1400" height="1400" alt="An astronaut suspended in a dark environment." loading="lazy" decoding="async" />
+              <span class="lab-item__caption">
+                <span><span class="lab-item__title">Pilot Idle</span><span class="lab-item__kind">Motion &middot; Loop 01</span></span>
+                <span class="lab-item__index">A5</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           JOURNEY
+           ================================================================== -->
+      <section class="section journey section--violet" id="journey" aria-labelledby="journey-title">
+        <span class="section__index" aria-hidden="true">05</span>
+        <div class="container">
+          <div class="head-split">
+            <div class="section-head">
+              <p class="eyebrow" data-reveal><span class="eyebrow__index">05</span> Digital journey</p>
+              <h2 class="section-head__title" id="journey-title" data-reveal="mask">A path, rendered in light.</h2>
+            </div>
+            <p class="section-head__lead" data-reveal>
+              Five chapters, still being written. Add dates, rename phases or swap the copy &mdash; the
+              rail follows the content.
+            </p>
+          </div>
+
+          <ol class="journey__track" data-journey>
+            <span class="journey__rail" aria-hidden="true"></span>
+            <span class="journey__fill" aria-hidden="true"></span>
+
+            <li class="journey__node">
+              <span class="journey__phase">Chapter 01</span>
+              <h3 class="journey__title">First contact</h3>
+              <p class="journey__text">
+                A borrowed machine, a cracked 3D suite, and the discovery that a screen could hold a place.
+              </p>
+              <span class="journey__year"></span>
+            </li>
+            <li class="journey__node">
+              <span class="journey__phase">Chapter 02</span>
+              <h3 class="journey__title">Learning the craft</h3>
+              <p class="journey__text">
+                Type, grid, colour and code &mdash; the fundamentals that let spectacle survive contact
+                with reality.
+              </p>
+              <span class="journey__year"></span>
+            </li>
+            <li class="journey__node">
+              <span class="journey__phase">Chapter 03</span>
+              <h3 class="journey__title">Building for real</h3>
+              <p class="journey__text">
+                Shipping interfaces and design systems. The invisible parts are the ones people feel.
+              </p>
+              <span class="journey__year"></span>
+            </li>
+            <li class="journey__node">
+              <span class="journey__phase">Chapter 04</span>
+              <h3 class="journey__title">Working with models</h3>
+              <p class="journey__text">
+                Generative tools as collaborators: faster iteration, stranger ideas, a different kind
+                of authorship.
+              </p>
+              <span class="journey__year"></span>
+            </li>
+            <li class="journey__node">
+              <span class="journey__phase">Chapter 05</span>
+              <h3 class="journey__title">Cinematic web</h3>
+              <p class="journey__text">
+                One direction: sites that behave like film &mdash; paced, scored and lit &mdash; without
+                giving up speed.
+              </p>
+              <span class="journey__year"></span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           CONTACT
+           ================================================================== -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <span class="section__index" aria-hidden="true">06</span>
+        <div class="container">
+          <div class="contact__grid">
+            <div class="contact__copy" data-stagger>
+              <div class="section-head">
+                <p class="eyebrow" data-reveal><span class="eyebrow__index">06</span> Contact terminal</p>
+                <h2 class="section-head__title" id="contact-title" data-reveal="mask">Open a channel.</h2>
+                <p class="section-head__lead" data-reveal>
+                  Commissions, collaborations, or a question about how something was built. Messages
+                  are read in the order they arrive.
+                </p>
+              </div>
+
+              <div class="contact__lines" data-reveal>
+                <div class="contact__line">
+                  <span>Direct line</span>
+                  <a href="mailto:hello@hyelzor.dev" data-email>hello@hyelzor.dev</a>
+                </div>
+                <div class="contact__line">
+                  <span>Status</span>
+                  <span class="status"><i class="status__dot" aria-hidden="true"></i> Available for select projects</span>
+                </div>
+                <div class="contact__line">
+                  <span>Response</span>
+                  <span>Usually within two working days</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="terminal" data-reveal>
+              <div class="terminal__bar">
+                <span class="terminal__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="terminal__path">hyelzor@orbit:~/contact</span>
+              </div>
+              <div class="terminal__body">
+                <span class="terminal__scanlines" aria-hidden="true"></span>
+                <div class="terminal__log" data-terminal-log aria-hidden="true"></div>
+
+                <!-- Set data-endpoint to a form service URL (Formspree, Basin, your own API).
+                     With no endpoint the form opens a pre-filled email instead of pretending to send. -->
+                <form class="form" data-contact-form data-endpoint="" novalidate>
+                  <div class="field">
+                    <label class="field__label" for="contact-name">Name</label>
+                    <div class="field__row">
+                      <span class="field__prompt" aria-hidden="true">&gt;</span>
+                      <input class="field__control" id="contact-name" name="name" type="text" autocomplete="name" placeholder="your name" aria-describedby="contact-name-error" required />
+                    </div>
+                    <span class="field__error" id="contact-name-error" data-error-for="name" aria-live="polite"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="contact-email">Email</label>
+                    <div class="field__row">
+                      <span class="field__prompt" aria-hidden="true">&gt;</span>
+                      <input class="field__control" id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" aria-describedby="contact-email-error" required />
+                    </div>
+                    <span class="field__error" id="contact-email-error" data-error-for="email" aria-live="polite"></span>
+                  </div>
+
+                  <div class="field field--area">
+                    <label class="field__label" for="contact-message">Message</label>
+                    <div class="field__row">
+                      <span class="field__prompt" aria-hidden="true">&gt;</span>
+                      <textarea class="field__control" id="contact-message" name="message" rows="4" placeholder="what are we building?" aria-describedby="contact-message-error" required></textarea>
+                    </div>
+                    <span class="field__error" id="contact-message-error" data-error-for="message" aria-live="polite"></span>
+                  </div>
+
+                  <div class="hp" aria-hidden="true">
+                    <label for="contact-company">Company</label>
+                    <input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+                  </div>
+
+                  <div class="form__foot">
+                    <button class="btn btn--primary" type="submit" data-submit>
+                      Send message
+                      <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                        <path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                    <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         Footer
+         ==================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <img src="assets/img/logo-2x.webp" alt="HYELZOR" width="231" height="78" loading="lazy" decoding="async" />
+            <p class="footer__blurb">
+              A digital identity from the year 2077 &mdash; interfaces, motion and speculative worlds,
+              built by hand in the present.
+            </p>
+          </div>
+
+          <div class="footer__cols">
+            <div class="footer__col">
+              <span class="footer__title">Explore</span>
+              <a href="#identity">Identity</a>
+              <a href="#matrix">Matrix</a>
+              <a href="#work">Work</a>
+              <a href="#lab">Lab</a>
+            </div>
+            <div class="footer__col">
+              <span class="footer__title">Connect</span>
+              <a href="mailto:hello@hyelzor.dev">Email</a>
+              <a href="#contact">Contact terminal</a>
+              <!-- Add your profiles here and they will inherit this column's styling:
+                   <a href="https://github.com/your-handle" rel="me noopener" target="_blank">GitHub</a> -->
+            </div>
+            <div class="footer__col">
+              <span class="footer__title">System</span>
+              <span>Built with vanilla HTML, CSS &amp; JS</span>
+              <span>No frameworks &middot; No trackers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__wordmark" aria-hidden="true">HYELZOR</div>
+
+        <div class="footer__bottom">
+          <span>&copy; <span data-year>2026</span> HYELZOR &mdash; all signals reserved</span>
+          <a class="to-top" href="#home">
+            Back to top
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M8 13V3M4 7l4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ====================================================================
+         Lightbox
+         ==================================================================== -->
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Artwork viewer">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close viewer">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous artwork">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next artwork">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" data-lightbox-img alt="" width="1600" height="1600" />
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__title" data-lightbox-title></span>
+          <span class="lightbox__meta" data-lightbox-meta></span>
+        </figcaption>
+      </figure>
+    </dialog>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

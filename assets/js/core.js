@@ -121,6 +121,42 @@ export function onScroll(callback) {
 /* -------------------------------------------------------------------------
    Misc
    ------------------------------------------------------------------------- */
+/**
+ * Scroll a section into view below the fixed header and move focus to its
+ * heading. Shared by the command center and the assistant.
+ */
+export function goToSection(selector) {
+  const target = document.querySelector(selector);
+  if (!target) return null;
+
+  const heading = target.querySelector("h1, h2") || target;
+  const temporary = !heading.hasAttribute("tabindex");
+  if (temporary) heading.setAttribute("tabindex", "-1");
+
+  // `body` is a scroll container, so scroll the document directly and clear
+  // the fixed header instead of relying on scrollIntoView.
+  const headerHeight =
+    Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 76;
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 16);
+
+  window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  heading.focus({ preventScroll: true });
+
+  if (temporary) {
+    heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+  }
+
+  if (window.location.hash !== selector) {
+    try {
+      window.history.replaceState(null, "", selector);
+    } catch (error) {
+      // file:// and sandboxed frames reject history updates.
+    }
+  }
+
+  return target;
+}
+
 export const prefersReducedData = () => {
   const connection = navigator.connection;
   return Boolean(connection && (connection.saveData || /2g/.test(connection.effectiveType || "")));

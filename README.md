@@ -47,6 +47,8 @@ assets/
     terminal.js            contact form: validation, endpoint or mailto
     glitch.js              occasional glitch accents
     commands.js            command center: navigation + system commands
+    voice.js               AI assistant: speech in/out, states, fallbacks
+    voice-intents.js       phrase matching for voice navigation
   img/                     responsive WebP artwork (1280 → 3840 wide)
   video/                   astronaut loop (WebM + MP4, 512 KB)
   fonts/                   self-hosted variable fonts (62 KB total)
@@ -82,6 +84,40 @@ lists the seven sections plus three commands that do real work:
 
 Commands live at the top of `assets/js/commands.js`. Each entry needs a `run`
 handler, so nothing in the list can be decorative.
+
+## AI assistant
+
+The floating orb opens a small assistant that understands the section commands
+from anywhere on the page:
+
+| Say | Goes to |
+| --- | --- |
+| "go home" / "home" | `#home` |
+| "about me" / "identity" | `#identity` |
+| "show skills" / "matrix" | `#matrix` |
+| "open projects" / "work" | `#work` |
+| "creative lab" / "laboratory" | `#lab` |
+| "show my journey" / "timeline" | `#journey` |
+| "contact me" / "get in touch" | `#contact` |
+
+Matching lives in `voice-intents.js` as plain data, so phrases can be edited
+without touching the assistant itself.
+
+**Audio and privacy**
+
+- Speech output is **off by default**; the "Voice off" chip enables it and the
+  intro line plays the first time it is switched on.
+- The microphone opens only when someone presses "Push to talk", and the
+  session ends after one command. Nothing is recorded, stored or uploaded.
+- The panel shows the recognised transcript and the assistant's reply as text
+  whether or not audio is enabled.
+
+**Browser support**
+
+Speech recognition is Chromium and Safari only (`SpeechRecognition` /
+`webkitSpeechRecognition`). Firefox gets the text field instead, which runs
+the same matching. Speech output uses `SpeechSynthesis`, so the voice depends
+on what the operating system provides.
 
 ## Art direction
 

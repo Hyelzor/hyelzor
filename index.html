@@ -922,6 +922,58 @@
     </footer>
 
     <!-- ====================================================================
+         AI assistant
+         ==================================================================== -->
+    <div class="voice" data-voice data-state="idle">
+      <section class="voice__panel" id="voice-panel" data-voice-panel hidden aria-labelledby="voice-title">
+        <div class="voice__head">
+          <span class="voice__sigil" aria-hidden="true"></span>
+          <h2 class="voice__title" id="voice-title">HYELZOR AI</h2>
+          <span class="voice__state" data-voice-status role="status" aria-live="polite">Idle</span>
+          <button class="voice__close" type="button" data-voice-close aria-label="Close assistant">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="voice__core" aria-hidden="true">
+          <span class="voice__ring"></span>
+          <span class="voice__ring"></span>
+          <span class="voice__orb"></span>
+          <span class="voice__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <p class="voice__transcript" data-voice-transcript>Press the microphone and say &ldquo;open projects&rdquo;.</p>
+        <p class="voice__reply" data-voice-reply aria-live="polite"></p>
+
+        <div class="voice__actions">
+          <button class="voice__mic" type="button" data-voice-mic aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke-linecap="round" />
+            </svg>
+            <span>Push to talk</span>
+          </button>
+          <button class="voice__mute" type="button" data-voice-mute aria-pressed="true">Voice off</button>
+        </div>
+
+        <form class="voice__form" data-voice-form>
+          <label class="visually-hidden" for="voice-input">Type a command</label>
+          <input class="voice__input" id="voice-input" type="text" autocomplete="off" spellcheck="false" placeholder="or type a command" data-voice-input />
+          <button class="voice__send" type="submit">Run</button>
+        </form>
+
+        <p class="voice__hint" data-voice-hint>Voice runs in your browser. Nothing is recorded or stored.</p>
+      </section>
+
+      <button class="voice__launcher" type="button" data-voice-launcher aria-expanded="false" aria-controls="voice-panel" aria-label="Open HYELZOR AI assistant">
+        <span class="voice__launcher-core" aria-hidden="true"></span>
+        <span class="voice__launcher-label" aria-hidden="true">AI</span>
+      </button>
+    </div>
+
+    <!-- ====================================================================
          Command center
          ==================================================================== -->
     <div class="cmdk" data-cmdk hidden aria-hidden="true">

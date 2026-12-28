@@ -3,7 +3,7 @@
  * sections and running system commands. Every entry performs its real
  * action -- nothing here is decorative.
  */
-import { $, $$ } from "./core.js";
+import { $, $$, goToSection } from "./core.js";
 
 const THEME_KEY = "hyelzor:theme";
 const EFFECTS_KEY = "hyelzor:effects";
@@ -137,40 +137,8 @@ export function initCommandCenter() {
   };
 
   /* --- navigation -------------------------------------------------------- */
-  const goTo = (selector) => {
-    const target = document.querySelector(selector);
-    if (!target) return;
-
-    const heading = target.querySelector("h1, h2") || target;
-    const temporary = !heading.hasAttribute("tabindex");
-    if (temporary) heading.setAttribute("tabindex", "-1");
-
-    // Scroll the document directly and clear the fixed header, which would
-    // otherwise cover the section heading after the jump.
-    const headerHeight =
-      Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 76;
-    const top = Math.max(
-      0,
-      target.getBoundingClientRect().top + window.scrollY - headerHeight - 16,
-    );
-    window.scrollTo({ top, behavior: prefersReduced() ? "auto" : "smooth" });
-
-    heading.focus({ preventScroll: true });
-
-    if (temporary) {
-      heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
-    }
-    if (window.location.hash !== selector) {
-      try {
-        window.history.replaceState(null, "", selector);
-      } catch (error) {
-        // file:// and sandboxed frames reject history updates.
-      }
-    }
-  };
-
   const commands = [
-    ...SECTIONS.map((section) => ({ ...section, type: "goto", run: () => goTo(section.target) })),
+    ...SECTIONS.map((section) => ({ ...section, type: "goto", run: () => goToSection(section.target) })),
     {
       id: "system.info",
       label: "system.info",
@@ -328,7 +296,7 @@ export function initCommandCenter() {
 
     if (command.type === "goto") {
       closePalette(false, true);
-      goTo(command.target);
+      goToSection(command.target);
       return;
     }
 

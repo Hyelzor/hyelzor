@@ -5,7 +5,7 @@
  */
 import { $, clamp, onFrame, padNumber, prefersReducedMotion } from "./core.js";
 
-const MIN_DURATION = 900;
+const MIN_DURATION = 550;
 const MAX_DURATION = 4200;
 
 export function initPreloader() {
@@ -31,7 +31,13 @@ export function initPreloader() {
       })
     : Promise.resolve();
 
-  const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+  // Do not let a slow font hold the entrance: cap the wait at 900 ms.
+  const fontsReady = document.fonts
+    ? Promise.race([
+        document.fonts.ready.catch(() => {}),
+        new Promise((resolve) => window.setTimeout(resolve, 900)),
+      ])
+    : Promise.resolve();
 
   Promise.all([imageReady, fontsReady]).then(() => {
     ready = true;
@@ -86,7 +92,7 @@ export function initPreloader() {
 
     if (progress >= 1) {
       stop();
-      window.setTimeout(finish, 160);
+      window.setTimeout(finish, 120);
     }
   });
 }

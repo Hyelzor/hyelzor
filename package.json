@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "build:css": "node tools/build-css.mjs"
   },
   "engines": {
     "node": ">=18"

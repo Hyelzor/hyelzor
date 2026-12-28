@@ -1,7 +1,7 @@
 /**
  * Perspective tilt for project cards, with a pointer-tracked glare.
  */
-import { $$, hasFinePointer, lerp, prefersReducedMotion } from "./core.js";
+import { $$, effectsEnabled, hasFinePointer, lerp, prefersReducedMotion } from "./core.js";
 
 export function initTilt() {
   if (!hasFinePointer() || prefersReducedMotion()) return;
@@ -36,7 +36,7 @@ export function initTilt() {
     card.addEventListener(
       "pointermove",
       (event) => {
-        if (event.pointerType === "touch") return;
+        if (event.pointerType === "touch" || !effectsEnabled()) return;
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;

@@ -1,6 +1,6 @@
 /**
- * Accessible artwork viewer for the laboratory. Uses a native dialog so focus,
- * escape handling and the backdrop come from the platform.
+ * Laboratory viewer: native dialog, keyboard browsing and click-to-zoom with
+ * drag-to-pan. Zoom resets whenever the artwork changes.
  */
 import { $, $$, onMediaChange } from "./core.js";
 
@@ -17,19 +17,46 @@ export function initLightbox() {
   const nextBtn = $("[data-lightbox-next]", dialog);
 
   let index = 0;
+  let zoom = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+
+  const applyTransform = (animate = true) => {
+    if (!image) return;
+    image.style.setProperty("--zoom", zoom.toFixed(2));
+    image.style.setProperty("--tx", offsetX + "px");
+    image.style.setProperty("--ty", offsetY + "px");
+    dialog.classList.toggle("is-zoomed", zoom > 1);
+    dialog.classList.toggle("is-dragging", !animate);
+  };
+
+  const resetZoom = () => {
+    zoom = 1;
+    offsetX = 0;
+    offsetY = 0;
+    if (image) {
+      image.style.setProperty("--ox", "50%");
+      image.style.setProperty("--oy", "50%");
+    }
+    applyTransform();
+  };
 
   const render = () => {
     const trigger = triggers[index];
     if (!trigger) return;
-    const source = trigger.dataset.src;
     const thumbnail = trigger.querySelector("img");
 
     if (image) {
-      image.src = source || "";
+      image.src = trigger.dataset.src || "";
       image.alt = thumbnail?.alt || "";
     }
     if (title) title.textContent = trigger.dataset.title || "";
     if (meta) meta.textContent = trigger.dataset.meta || "";
+
+    resetZoom();
   };
 
   const open = (position) => {
@@ -51,6 +78,26 @@ export function initLightbox() {
     render();
   };
 
+  const toggleZoom = (clientX, clientY) => {
+    if (!image) return;
+
+    if (zoom > 1) {
+      resetZoom();
+      return;
+    }
+
+    const rect = image.getBoundingClientRect();
+    const x = clientX === undefined ? rect.width / 2 : clientX - rect.left;
+    const y = clientY === undefined ? rect.height / 2 : clientY - rect.top;
+
+    image.style.setProperty("--ox", ((x / rect.width) * 100).toFixed(2) + "%");
+    image.style.setProperty("--oy", ((y / rect.height) * 100).toFixed(2) + "%");
+    zoom = 1.9;
+    offsetX = 0;
+    offsetY = 0;
+    applyTransform();
+  };
+
   triggers.forEach((trigger, position) => {
     trigger.addEventListener("click", () => open(position));
   });
@@ -58,6 +105,36 @@ export function initLightbox() {
   closeBtn?.addEventListener("click", close);
   prevBtn?.addEventListener("click", () => step(-1));
   nextBtn?.addEventListener("click", () => step(1));
+
+  image?.addEventListener("click", (event) => {
+    if (dragging) return;
+    toggleZoom(event.clientX, event.clientY);
+  });
+
+  image?.addEventListener("pointerdown", (event) => {
+    if (zoom === 1) return;
+    dragging = true;
+    startX = event.clientX - offsetX;
+    startY = event.clientY - offsetY;
+    image.setPointerCapture(event.pointerId);
+    applyTransform(false);
+  });
+
+  image?.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    offsetX = event.clientX - startX;
+    offsetY = event.clientY - startY;
+    applyTransform(false);
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    applyTransform();
+  };
+
+  image?.addEventListener("pointerup", endDrag);
+  image?.addEventListener("pointercancel", endDrag);
 
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) close();
@@ -72,10 +149,15 @@ export function initLightbox() {
       event.preventDefault();
       step(1);
     }
+    if (event.key === "z" || event.key === "Z") {
+      event.preventDefault();
+      toggleZoom();
+    }
   });
 
   dialog.addEventListener("close", () => {
     document.body.classList.remove("is-locked");
+    resetZoom();
     triggers[index]?.focus({ preventScroll: true });
   });
 

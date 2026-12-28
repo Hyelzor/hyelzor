@@ -870,6 +870,7 @@
   background: linear-gradient(180deg, rgba(245, 245, 255, 0.045), rgba(245, 245, 255, 0.012));
   overflow: hidden;
   transform-style: preserve-3d;
+  cursor: pointer;
   transition:
     border-color 0.45s ease,
     box-shadow 0.6s var(--ease-out);
@@ -966,14 +967,9 @@
   color: var(--ink-2);
 }
 
+/* Card details are the data source for the project view, not an accordion. */
 .work-card__details {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.6s var(--ease-out);
-}
-
-.work-card.is-open .work-card__details {
-  max-height: 26rem;
+  display: none;
 }
 
 .work-card__details-inner {
@@ -1014,30 +1010,35 @@
   padding-top: 0.3rem;
 }
 
-.work-card__toggle {
+.work-card__open {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  min-height: 30px;
+  margin-left: -0.55rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, background 0.3s ease;
 }
 
-.work-card__toggle:hover {
+.work-card__open:hover {
+  background: rgba(0, 229, 255, 0.07);
   color: var(--cyan);
 }
 
-.work-card__toggle svg {
+.work-card__open svg {
   width: 12px;
   height: 12px;
   transition: transform 0.45s var(--ease-out);
 }
 
-.work-card.is-open .work-card__toggle svg {
-  transform: rotate(180deg);
+.work-card__open:hover svg {
+  transform: translateX(3px);
 }
 
 .work-card__link {

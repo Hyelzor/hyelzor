@@ -485,7 +485,7 @@
                   <li><span class="chip">UI system</span></li>
                   <li><span class="chip">Motion</span></li>
                 </ul>
-                <div class="work-card__details" id="work-1-details">
+                <div class="work-card__details" id="work-1-details" hidden>
                   <div class="work-card__details-inner">
                     <p>
                       The study began with a single question: what does a transit map look like when
@@ -501,10 +501,10 @@
                   </div>
                 </div>
                 <div class="work-card__actions">
-                  <button class="work-card__toggle" type="button" data-card-toggle aria-expanded="false" aria-controls="work-1-details">
-                    Details
-                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                      <path d="M2 4.5 6 8.5l4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  <button class="work-card__open" type="button" data-card-open>
+                    View project
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                   <!-- Add a real URL to switch this slot to a live link:
@@ -541,7 +541,7 @@
                   <li><span class="chip">Lighting</span></li>
                   <li><span class="chip">Sound design</span></li>
                 </ul>
-                <div class="work-card__details" id="work-2-details">
+                <div class="work-card__details" id="work-2-details" hidden>
                   <div class="work-card__details-inner">
                     <p>
                       Built as a lighting test: a single volumetric source, a narrow space and a slow
@@ -557,10 +557,10 @@
                   </div>
                 </div>
                 <div class="work-card__actions">
-                  <button class="work-card__toggle" type="button" data-card-toggle aria-expanded="false" aria-controls="work-2-details">
-                    Details
-                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                      <path d="M2 4.5 6 8.5l4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  <button class="work-card__open" type="button" data-card-open>
+                    View project
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                   <span class="work-card__soon">Archive only</span>
@@ -595,7 +595,7 @@
                   <li><span class="chip">Colour grade</span></li>
                   <li><span class="chip">Environment</span></li>
                 </ul>
-                <div class="work-card__details" id="work-3-details">
+                <div class="work-card__details" id="work-3-details" hidden>
                   <div class="work-card__details-inner">
                     <p>
                       A study in restraint: keep the subject small, the light far away and the palette
@@ -610,10 +610,10 @@
                   </div>
                 </div>
                 <div class="work-card__actions">
-                  <button class="work-card__toggle" type="button" data-card-toggle aria-expanded="false" aria-controls="work-3-details">
-                    Details
-                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                      <path d="M2 4.5 6 8.5l4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  <button class="work-card__open" type="button" data-card-open>
+                    View project
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
                   <span class="work-card__soon">Archive only</span>
@@ -1019,6 +1019,56 @@
         </p>
       </div>
     </div>
+
+    <!-- ====================================================================
+         Project explorer
+         ==================================================================== -->
+    <dialog class="project" data-project-dialog aria-labelledby="project-title">
+      <button class="project__close" type="button" data-project-close aria-label="Close project">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="project__grid">
+        <figure class="project__media">
+          <img data-project-img alt="" width="1600" height="1067" />
+        </figure>
+
+        <div class="project__body">
+          <p class="project__meta">
+            <span class="project__index" data-project-index>01</span>
+            <span class="project__status" data-project-status>Concept study</span>
+          </p>
+
+          <h2 class="project__title" id="project-title" data-project-title>Project</h2>
+          <p class="project__desc" data-project-desc></p>
+          <ul class="project__tags tag-row" data-project-tags aria-label="Technologies"></ul>
+
+          <div class="project__section" data-project-process-section>
+            <h3 class="project__label">Process</h3>
+            <p data-project-process></p>
+          </div>
+
+          <dl class="project__spec" data-project-spec></dl>
+          <div class="project__links" data-project-links></div>
+
+          <div class="project__nav">
+            <button class="project__step" type="button" data-project-prev aria-label="Previous project">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="project__count" data-project-count>01 / 03</span>
+            <button class="project__step" type="button" data-project-next aria-label="Next project">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ====================================================================
          Lightbox

@@ -42,7 +42,7 @@ assets/
     tilt.js                project card tilt + glare
     radar.js               skill radar drawn from the list markup
     journey.js             timeline progress rail
-    cards.js               project card details
+    cards.js               project explorer: detail view, prev/next
     lightbox.js            laboratory viewer
     terminal.js            contact form: validation, endpoint or mailto
     glitch.js              occasional glitch accents
@@ -66,7 +66,7 @@ Everything is plain HTML. Sections are marked with comments and stable ids:
 | --- | --- | --- |
 | Email address | `index.html` — `mailto:hello@hyelzor.dev` (contact + footer) | The form reads this address for its mailto fallback. |
 | Form delivery | `<form class="form" data-endpoint="">` | Add a Formspree/Basin/API URL to post for real. With no endpoint the form opens a pre-filled email — it never fakes a successful send. |
-| Project cards | `.work-card` blocks | Titles, copy, tags and details are editable. No live/source links ship by default: add a real `<a class="work-card__link">` inside `.work-card__actions` when a build exists. |
+| Project cards | `.work-card` blocks | Titles, copy, tags and details are editable. The detail view is built from the card itself, so it stays in sync. No live/source links ship by default: add a real `<a class="work-card__link">` inside `.work-card__actions` and it appears there. |
 | Timeline dates | `.journey__year` in each `.journey__node` | Empty by default and hidden by CSS. Add `2024`, `Phase II`, etc. |
 | Social links | `.footer__col` in the footer | A commented example is ready. |
 | Metadata | `<head>` | Title, description, Open Graph image (`assets/img/og.jpg`). |
